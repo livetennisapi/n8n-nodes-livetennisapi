@@ -38,3 +38,8 @@ jobs:
 
       - name: Run build
         run: npm run build
+
+      # The build above resolves n8n-workflow 3.x types from the dev tree. This
+      # step checks the sources against 2.50.6, the 2.x line n8n still patches.
+      - name: Type-check against n8n-workflow 2.x
+        run: npm run typecheck:n8n2
