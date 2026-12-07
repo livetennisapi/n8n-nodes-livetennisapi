@@ -22,3 +22,9 @@ updates:
       # Stay on 5.x. Drop this rule when @n8n/node-cli supports TypeScript 7.
       - dependency-name: typescript
         update-types: [version-update:semver-major]
+      # @n8n/node-cli 1.5.x is n8n's beta line. npm tags it `beta` while `latest`
+      # and `stable` stay on 1.4.3. Dependabot offers it because the version has no
+      # prerelease suffix. Stay on `latest`. Raise this bound when
+      # `npm view @n8n/node-cli dist-tags.latest` prints 1.5.x or later.
+      - dependency-name: "@n8n/node-cli"
+        versions: [">=1.5.0"]
