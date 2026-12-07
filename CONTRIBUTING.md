@@ -12,7 +12,7 @@ Node.js 20.15 or later.
 npm ci
 npm run lint      # n8n-node lint (the n8n community-node ESLint rules)
 npm run build     # n8n-node build, output in dist/
-npm run dev       # n8n-node dev, runs a local n8n with this node loaded
+npm run dev       # n8n-node dev, runs n8n in Docker or Podman with this node loaded
 sh scripts/truthcheck.sh
 ```
 
