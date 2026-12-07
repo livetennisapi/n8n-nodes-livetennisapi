@@ -136,7 +136,7 @@ These reflect real behaviour of the live feed — the node passes the data throu
 Built declaratively with zero runtime dependencies. The built node is smoke-tested with
 n8n-workflow 2.50.6 (n8n 2.50.7) and 3.4.2 (n8n 3.4.4).
 
-n8n 3 installs and loads only verified community packages unless
+n8n 3 installs only verified community packages unless
 `N8N_UNVERIFIED_PACKAGES_ENABLED=true` is set. n8n has verified version 0.2.1 of this package.
 
 ## Resources

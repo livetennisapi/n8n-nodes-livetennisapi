@@ -6,18 +6,20 @@ REST with GET requests only, so every operation is routing config. There is no
 
 ## Setup
 
-Node.js 20.15 or later.
+Node.js 24 for development, the version CI and release use. The published
+package supports Node.js 20.15 or later.
 
 ```bash
 npm ci
 npm run lint      # n8n-node lint (the n8n community-node ESLint rules)
 npm run build     # n8n-node build, output in dist/
+npm run typecheck:n8n2  # type-check against n8n-workflow 2.x
 npm run dev       # n8n-node dev, runs n8n in Docker or Podman with this node loaded
 sh scripts/truthcheck.sh
 ```
 
-CI runs `truthcheck.sh`, `npm run lint` and `npm run build` on every pull
-request. All three must pass.
+CI runs `truthcheck.sh`, `npm run lint`, `npm run build` and
+`npm run typecheck:n8n2` on every pull request. All four must pass.
 
 ## Layout
 
