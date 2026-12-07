@@ -21,8 +21,9 @@
 #   1. Bump the version in package.json and update CHANGELOG.md (committed).
 #   2. git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z
 #
-# `npm publish` runs the package's prepublishOnly gate (n8n-node prerelease)
-# before anything is uploaded.
+# `npm publish --ignore-scripts` skips the prepublishOnly hook (n8n-node prerelease).
+# That hook only works in the interactive `npm run release` flow and fails in CI.
+# The build step runs before publish instead.
 
 name: Release
 
