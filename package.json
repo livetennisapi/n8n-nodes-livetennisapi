@@ -30,6 +30,7 @@
     "dev": "n8n-node dev",
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
+    "typecheck:n8n2": "tsc -p tsconfig.n8n2.json",
     "release": "n8n-node release",
     "prepublishOnly": "n8n-node prerelease"
   },
@@ -49,6 +50,7 @@
   "devDependencies": {
     "@n8n/node-cli": "^1.4.3",
     "eslint": "10.15.0",
+    "n8n-workflow-v2": "npm:n8n-workflow@2.50.6",
     "prettier": "3.10.1",
     "release-it": "^21.1.3",
     "typescript": "5.9.3"
