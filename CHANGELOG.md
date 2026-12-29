@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.3 - 2026-12-30
+
+- **Ranking → Get Many** needs ULTRA from 30 December 2026, like Get for Player.
+  The `market` embed on **Match → Get** needs ULTRA too. A Pro subscription that
+  was active when the change took effect keeps these while it runs.
+- PRO is the BASIC data with 10,000 calls a day and 300 a minute.
+- A 403 `upgrade_required` names the plan the API gives in `upgrade_tier`,
+  trimmed and read in any case. When the body names none, the error says the
+  operation needs a higher plan.
+- The README no longer calls BASIC the floor for an always-on dashboard. Live
+  scores on a dashboard, site or app are an ULTRA use.
+- `npm test` checks the 403 messages against the built node.
+
 ## 0.2.0 — 2026-08-07
 
 - **New resources.** H2H (`/h2h` — the record between two players across the
