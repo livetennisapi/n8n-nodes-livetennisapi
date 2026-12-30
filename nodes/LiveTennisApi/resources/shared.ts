@@ -7,6 +7,21 @@ import type {
 } from 'n8n-workflow';
 import { NodeApiError } from 'n8n-workflow';
 
+/** The plans a 403 body may name in `upgrade_tier`. */
+const KNOWN_TIERS = ['FREE', 'BASIC', 'PRO', 'ULTRA'];
+
+/**
+ * The plan a 403 body names in `upgrade_tier`, trimmed and upper-cased, or
+ * null when it names none or names something that is not a plan.
+ */
+export function upgradeTierFromBody(body: IDataObject): string | null {
+	if (typeof body.upgrade_tier !== 'string') {
+		return null;
+	}
+	const tier = body.upgrade_tier.trim().toUpperCase();
+	return KNOWN_TIERS.includes(tier) ? tier : null;
+}
+
 /**
  * Turn the Live Tennis API's machine-readable error bodies into actionable
  * n8n errors instead of a bare HTTP status.
@@ -21,7 +36,9 @@ import { NodeApiError } from 'n8n-workflow';
  *   Carries `limit_per_day` and `resets_at` (an absolute ISO instant).
  * - 429 `rate_limited` (no day scope) — the per-minute limit. `Retry-After`
  *   header says how long to wait.
- * - 403 `upgrade_required` — the operation needs a higher plan tier.
+ * - 403 `upgrade_required` — the operation needs a higher plan tier. The
+ *   body names the plan in `upgrade_tier`. The message names a plan only
+ *   when the body does, and otherwise says "a higher plan".
  */
 export async function handleApiErrors(
 	this: IExecuteSingleFunctions,
@@ -79,12 +96,12 @@ export async function handleApiErrors(
 	}
 
 	if (statusCode === 403 && errorCode === 'upgrade_required') {
-		const tier = typeof body.upgrade_tier === 'string' ? body.upgrade_tier.toUpperCase() : null;
+		const tier = upgradeTierFromBody(body);
 		const upgradeUrl = typeof body.upgrade_url === 'string' ? body.upgrade_url : null;
 		const onRapidApi = body.upgrade_channel === 'rapidapi';
 		throw new NodeApiError(this.getNode(), body as JsonObject, {
 			httpCode,
-			message: `This operation needs a higher plan${tier ? ` (${tier})` : ''}`,
+			message: `This operation needs ${tier ? `the ${tier} plan` : 'a higher plan'}`,
 			description:
 				(detail ? `${detail}. ` : '') +
 				(onRapidApi

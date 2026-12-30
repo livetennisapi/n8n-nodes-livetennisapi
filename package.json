@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-livetennisapi",
-  "version": "0.2.0",
+  "version": "0.2.3",
   "description": "n8n community node for the Live Tennis API — real-time tennis scores, matches, players, fixtures, rankings, head-to-head and the 1968–2022 results archive",
   "license": "MIT",
   "homepage": "https://github.com/livetennisapi/n8n-nodes-livetennisapi",
@@ -31,6 +31,7 @@
     "lint": "n8n-node lint",
     "lint:fix": "n8n-node lint --fix",
     "typecheck:n8n2": "tsc -p tsconfig.n8n2.json",
+    "test": "node --test test/*.test.mjs",
     "release": "n8n-node release",
     "prepublishOnly": "n8n-node prerelease"
   },

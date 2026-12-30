@@ -53,7 +53,7 @@ export const rankingDescription: INodeProperties[] = [
 				value: 'getAll',
 				action: 'Get many ranking records',
 				description:
-					'The full published table in rank order for one ranking system — the newest week at or before As Of. Rows carry the published player name, with a null player ID for players outside the roster, so the table has no silent holes. Needs the PRO tier.',
+					'The full published table in rank order for one ranking system — the newest week at or before As Of. Rows carry the published player name, with a null player ID for players outside the roster, so the table has no silent holes. Needs the ULTRA tier.',
 				routing: {
 					request: {
 						method: 'GET',
@@ -77,7 +77,7 @@ export const rankingDescription: INodeProperties[] = [
 		default: 'getAll',
 	},
 
-	// ── Get Many (listing, PRO) ───────────────────────────────────────────────
+	// ── Get Many (listing, ULTRA) ─────────────────────────────────────────────
 	{
 		displayName: 'System',
 		name: 'system',

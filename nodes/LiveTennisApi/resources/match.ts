@@ -25,7 +25,7 @@ export const matchDescription: INodeProperties[] = [
 				value: 'get',
 				action: 'Get a match',
 				description:
-					'Get full detail for one match (includes market data on PRO plans and model analysis on ULTRA plans)',
+					'Get full detail for one match (includes market data and model analysis on ULTRA plans)',
 				routing: {
 					request: {
 						method: 'GET',

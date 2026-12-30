@@ -42,7 +42,7 @@ one-match list request.
 | Resource | Operation | Endpoint | Plan |
 |---|---|---|---|
 | Match | Get Many | `/matches` | FREE — `Status = Completed` needs BASIC or any History plan |
-| Match | Get | `/matches/{id}` | FREE — `market` embed at PRO, `analysis` embed at ULTRA |
+| Match | Get | `/matches/{id}` | FREE, with the `market` embed at ULTRA¹ and the `analysis` embed at ULTRA |
 | Match | Get Score | `/matches/{id}/score` | FREE |
 | Match | Get Statistics | `/matches/{id}/statistics` | ULTRA |
 | Player | Search | `/players` | FREE |
@@ -53,9 +53,11 @@ one-match list request.
 | Archive | Get Match | `/history/archive/matches/{id}` | BASIC, or any History plan |
 | Archive | Get Many Players | `/history/archive/players` | BASIC, or any History plan |
 | Archive | Get Career | `/history/archive/career` | BASIC, or any History plan |
-| Ranking | Get Many (rank-ordered listing) | `/rankings?system=` | PRO |
+| Ranking | Get Many (rank-ordered listing) | `/rankings?system=` | ULTRA¹ |
 | Ranking | Get for Player (point-in-time records) | `/rankings?player=` | ULTRA |
 | Status | Get | `/health` | no key needed |
+
+¹ ULTRA since 30 December 2026. A Pro subscription that was active when the change took effect keeps these while it runs.
 
 Notes on the less obvious ones:
 
@@ -82,8 +84,9 @@ Notes on the less obvious ones:
 | PRO | 300 | 10,000 | $29.99/mo |
 | ULTRA | 600 | 500,000 | $99.99/mo |
 
-- On a FREE key (100 requests/day), poll no faster than every **15 minutes**. For an
-  always-on dashboard, **BASIC is the recommended floor**.
+- PRO is the BASIC data with 10,000 calls a day and 300 a minute.
+- On a FREE key (100 requests/day), poll no faster than every **15 minutes**. Live
+  scores on an always-on dashboard, site or app are an ULTRA use.
 - Every response carries `X-RateLimit-Limit` / `X-RateLimit-Remaining` / `X-RateLimit-Reset`
   headers; 429s carry `Retry-After`.
 - The node turns API errors into actionable n8n errors instead of bare status codes:
@@ -93,8 +96,9 @@ Notes on the less obvious ones:
     are blocked for 24 hours; the error converts `retry_at_epoch` to an ISO time and says
     to fix the retry loop (add a Wait node, back off on 429s).
   - **Per-minute 429** — the error carries the `Retry-After` seconds.
-  - **403 `upgrade_required`** — the error names the tier that unlocks the operation and
-    where to upgrade. It does not mean your key is invalid.
+  - **403 `upgrade_required`**: the error names the plan the API gives in `upgrade_tier`,
+    or says "a higher plan" when it names none, and says where to upgrade. It does not
+    mean your key is invalid.
 
 ## Authentication details
 
